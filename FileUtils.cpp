@@ -1,10 +1,10 @@
-#include "FileUtils.h"
+#include "Task.h"
 #include <iostream>
 #include <fstream>
 #include <ctime>
 #include <cstdlib>
 
-void FileUtils::fillBinaryFile(const std::string& filename, int count,
+void Task::fillBinaryFile(const std::string& filename, int count,
     int minVal, int maxVal)
 {
     std::ofstream f(filename, std::ios::binary | std::ios::trunc);
@@ -16,24 +16,23 @@ void FileUtils::fillBinaryFile(const std::string& filename, int count,
     srand(static_cast<unsigned>(time(0)));
     std::cout << "Filling \"" << filename << "\" (" << count
         << " numbers from " << minVal << " to " << maxVal << "):" << std::endl;
-
     for (int i = 0; i < count; i++) {
         int val = minVal + rand() % (maxVal - minVal + 1);
         f.write(reinterpret_cast<const char*>(&val), sizeof(int));
         std::cout << val << " ";
     }
     std::cout << std::endl;
-
     f.close();
 }
 
-void FileUtils::printBinaryFile(const std::string& filename)
+void Task::printBinaryFile(const std::string& filename)
 {
     std::ifstream f(filename, std::ios::binary);
     if (!f.is_open()) {
         std::cerr << "Failed to open " << filename << std::endl;
         return;
     }
+
     int x;
     std::cout << "File \"" << filename << "\": ";
     while (f.read(reinterpret_cast<char*>(&x), sizeof(int))) {
