@@ -1,4 +1,4 @@
-#include "Task6.h"
+#include "Task.h"
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -7,7 +7,43 @@
 #include <ctime>
 #include <cctype>
 
-void Task6::fillTextFile(const std::string& filename, int lineCount)
+std::string Task::generateRandomLine()
+{
+    const std::string letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ ";
+    const std::string digits = "0123456789";
+
+    int length = 5 + rand() % 15;
+    bool hasDigit = (rand() % 100) < 40;
+
+    std::string line;
+    line.reserve(length);
+
+    for (int i = 0; i < length; i++) {
+        if (hasDigit && i == length / 2) {
+            int dCount = 1 + rand() % 3;
+            for (int d = 0; d < dCount && i < length; d++, i++) {
+                line += digits[rand() % digits.size()];
+            }
+            i--;
+        }
+        else {
+            line += letters[rand() % letters.size()];
+        }
+    }
+    return line;
+}
+
+bool Task::containsDigit(const std::string& line)
+{
+    for (char c : line) {
+        if (std::isdigit(static_cast<unsigned char>(c))) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void Task::fillTextFileLines(const std::string& filename, int lineCount)
 {
     if (filename.empty()) {
         std::cerr << "Error: filename cannot be empty" << std::endl;
@@ -26,55 +62,15 @@ void Task6::fillTextFile(const std::string& filename, int lineCount)
 
     std::cout << "Filling text file \"" << filename << "\" with "
         << lineCount << " random lines:" << std::endl;
-
     for (int i = 0; i < lineCount; i++) {
         std::string line = generateRandomLine();
         f << line << "\n";
         std::cout << (i + 1) << ": " << line << std::endl;
     }
-
     f.close();
 }
 
-std::string Task6::generateRandomLine()
-{
-    const std::string letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ ";
-    const std::string digits = "0123456789";
-
-    int length = 5 + rand() % 15;
-
-    bool hasDigit = (rand() % 100) < 40;
-
-    std::string line;
-    line.reserve(length);
-
-    for (int i = 0; i < length; i++) {
-        if (hasDigit && i == length / 2) {
-            int dCount = 1 + rand() % 3;
-            for (int d = 0; d < dCount && i < length; d++, i++) {
-                line += digits[rand() % digits.size()];
-            }
-            i--;
-        }
-        else {
-            line += letters[rand() % letters.size()];
-        }
-    }
-
-    return line;
-}
-
-bool Task6::containsDigit(const std::string& line)
-{
-    for (char c : line) {
-        if (std::isdigit(static_cast<unsigned char>(c))) {
-            return true;
-        }
-    }
-    return false;
-}
-
-int Task6::copyLinesWithoutDigits(const std::string& inFilename,
+int Task::copyLinesWithoutDigits(const std::string& inFilename,
     const std::string& outFilename)
 {
     std::ifstream fin(inFilename);
@@ -92,7 +88,6 @@ int Task6::copyLinesWithoutDigits(const std::string& inFilename,
 
     int copiedCount = 0;
     std::string line;
-
     while (std::getline(fin, line)) {
         if (!containsDigit(line)) {
             fout << line << "\n";
@@ -105,14 +100,13 @@ int Task6::copyLinesWithoutDigits(const std::string& inFilename,
     return copiedCount;
 }
 
-void Task6::run(const std::string& inFilename, const std::string& outFilename)
+void Task::task6Run(const std::string& inFilename, const std::string& outFilename)
 {
     std::cout << "\nTask 6" << std::endl;
     std::cout << "Copying lines without digits from \"" << inFilename
         << "\" to \"" << outFilename << "\"..." << std::endl;
 
     int copied = copyLinesWithoutDigits(inFilename, outFilename);
-
     if (copied >= 0) {
         std::cout << "Copied " << copied << " line(s) without digits." << std::endl;
     }
