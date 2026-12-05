@@ -1,10 +1,9 @@
-#include "Task5.h"
+#include "Task.h"
 #include <iostream>
 #include <fstream>
 #include <cstdlib>
-#include <ctime>
 
-void Task5::fillTextFileMulti(const std::string& filename, int count,
+void Task::fillTextFileMulti(const std::string& filename, int count,
     int minVal, int maxVal)
 {
     if (filename.empty()) {
@@ -28,32 +27,26 @@ void Task5::fillTextFileMulti(const std::string& filename, int count,
 
     std::cout << "Filling text file \"" << filename << "\" with " << count
         << " numbers (" << minVal << " to " << maxVal << "):" << std::endl;
-
     const int numbersPerLine = 5;
-
     for (int i = 0; i < count; i++) {
         int val = minVal + rand() % (maxVal - minVal + 1);
-
         f << val;
-
         if ((i + 1) % numbersPerLine == 0) {
             f << "\n";
         }
         else {
             f << " ";
         }
-
         std::cout << val << " ";
         if ((i + 1) % numbersPerLine == 0) {
             std::cout << std::endl;
         }
     }
     std::cout << std::endl;
-
     f.close();
 }
 
-long long Task5::sumOfMultiples(const std::string& filename, int k)
+long long Task::sumOfMultiples(const std::string& filename, int k)
 {
     if (filename.empty()) {
         std::cerr << "Error: filename cannot be empty" << std::endl;
@@ -74,18 +67,16 @@ long long Task5::sumOfMultiples(const std::string& filename, int k)
 
     long long sum = 0;
     int x;
-
     while (f >> x) {
         if (x % k == 0) {
             sum += x;
         }
     }
-
     f.close();
     return sum;
 }
 
-void Task5::run(const std::string& filename, int k)
+void Task::task5Run(const std::string& filename, int k)
 {
     if (filename.empty()) {
         std::cerr << "Error: filename cannot be empty" << std::endl;
@@ -101,6 +92,5 @@ void Task5::run(const std::string& filename, int k)
         << " in file \"" << filename << "\"..." << std::endl;
 
     long long sum = sumOfMultiples(filename, k);
-
     std::cout << "Sum of elements divisible by " << k << " = " << sum << std::endl;
 }
