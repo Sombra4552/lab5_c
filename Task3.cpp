@@ -1,15 +1,16 @@
-#include "Task3.h"
+#include "Task.h"
 #include "Toy.h"
 #include <iostream>
 #include <fstream>
 #include <vector>
 
-void Task3::fillToysFile(const std::string& filename)
+void Task::fillToysFile(const std::string& filename)
 {
     if (filename.empty()) {
         std::cerr << "Error: filename cannot be empty" << std::endl;
         return;
     }
+
     std::ofstream f(filename, std::ios::binary | std::ios::trunc);
     if (!f.is_open()) {
         std::cerr << "Error opening file for writing: " << filename << std::endl;
@@ -33,18 +34,16 @@ void Task3::fillToysFile(const std::string& filename)
         << toys.size() << " toys:" << std::endl;
     std::cout << "Name\t\tPrice\tAge\n";
     std::cout << "-----------------------------------\n";
-
     for (const auto& toy : toys) {
         f.write(reinterpret_cast<const char*>(&toy), sizeof(Toy));
         std::cout << toy.name << "\t\t" << toy.price
             << "\t" << toy.ageFrom << "-" << toy.ageTo << "\n";
     }
     std::cout << std::endl;
-
     f.close();
 }
 
-void Task3::run(const std::string& filename, double maxPrice, int childAge)
+void Task::task3Run(const std::string& filename, double maxPrice, int childAge)
 {
     if (filename.empty()) {
         std::cerr << "Error: filename cannot be empty" << std::endl;
@@ -72,7 +71,6 @@ void Task3::run(const std::string& filename, double maxPrice, int childAge)
 
     Toy toy;
     int count = 0;
-
     while (fin.read(reinterpret_cast<char*>(&toy), sizeof(Toy))) {
         if (toy.isAffordable(maxPrice) && toy.isSuitableForAge(childAge)) {
             std::cout << "  - " << toy.name
@@ -86,6 +84,5 @@ void Task3::run(const std::string& filename, double maxPrice, int childAge)
         std::cout << "  (no toys match the criteria)" << std::endl;
     }
     std::cout << "Total found: " << count << std::endl;
-
     fin.close();
 }
