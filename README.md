@@ -15,7 +15,8 @@
 5. Записать вектор уникальных чисел в новый бинарный файл.
 
 ### Тестирование
-<img width="588" height="154" alt="изображение" src="https://github.com/user-attachments/assets/11240769-8443-4954-88bf-aedbf3d61294" />
+<img width="610" height="151" alt="изображение" src="https://github.com/user-attachments/assets/d0252e0a-4a8d-442d-933f-3aeca757ef0e" />
+
 
 
 # Задание 2. Бинарные файлы
@@ -34,7 +35,8 @@
 6. Заменить все строки матрицы на найденную строку с помощью оператора присваивания векторов.
 
 ### Тестирование
-<img width="469" height="251" alt="изображение" src="https://github.com/user-attachments/assets/f2850a02-1aac-4c92-93dd-949a7a39831b" />
+<img width="486" height="331" alt="изображение" src="https://github.com/user-attachments/assets/492fb207-1aa8-463a-9337-9cd0514449fa" />
+
 
 
 # Задание 3. Бинарные файлы и структуры
@@ -54,7 +56,8 @@
 5. Если оба условия истинны, название игрушки выводится в консоль.
 
 ### Тестирование
-<img width="472" height="535" alt="изображение" src="https://github.com/user-attachments/assets/3e105786-7a8d-4e4f-8fba-3a255438db26" />
+<img width="475" height="527" alt="изображение" src="https://github.com/user-attachments/assets/63546e1d-5b26-4f21-8c96-be33ff5aa9c8" />
+
 
 
 # Задание 4. Текстовые файлы
@@ -73,7 +76,8 @@
 5. Если цикл завершился, возвращать "false".
 
 ### Тестирование
-<img width="660" height="452" alt="изображение" src="https://github.com/user-attachments/assets/2fc73f39-cc88-40a8-b2fe-bff66ac7f348" />
+<img width="694" height="340" alt="изображение" src="https://github.com/user-attachments/assets/5dc89a0d-78f0-45b7-b01f-53128dfabca7" />
+
 
 
 # Задание 5. Текстовые файлы
@@ -92,7 +96,8 @@
 6. Если условие истинно, добавлять число к сумме.
 
 ### Тестирование
-<img width="632" height="226" alt="изображение" src="https://github.com/user-attachments/assets/2c9d9619-a8ce-4cfc-9e84-0c177586a666" />
+<img width="651" height="242" alt="изображение" src="https://github.com/user-attachments/assets/4ae470fe-09cc-4694-9736-46ba99a642b2" />
+
 
 
 # Задание 6. Текстовые файлы
@@ -110,4 +115,4 @@
 5. Если цифр в строке нет, записывать её в выходной файл и увеличивать счетчик.
 
 ### Тестирование
-<img width="698" height="376" alt="изображение" src="https://github.com/user-attachments/assets/ae62bb06-fe60-4c74-854a-922a78e0f86f" />
+<img width="667" height="365" alt="изображение" src="https://github.com/user-attachments/assets/a2dae871-6569-410e-8236-c6b9907f88ef" />
